@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="487" viewBox="0 0 1080 487" xml:lang="zh" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+  <title id="title">按共享交易状态划分 Venue</title>
+  <desc id="desc">主账户 A 和 B 需要联合检查自成交。主账户 C 独立分片。</desc>
+  <defs>
+    <marker id="arr122D47" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#122D47"/></marker>
+    <marker id="arr1765AA" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1765AA"/></marker>
+    <marker id="arr057567" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#057567"/></marker>
+    <marker id="arr6A4DA6" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#6A4DA6"/></marker>
+    <marker id="arrA34B14" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#A34B14"/></marker>
+    <marker id="arr475F75" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#475F75"/></marker>
+  </defs>
+  <g id="heading">
+    <rect x="1" y="1" width="1078" height="485" rx="15" fill="#FFFFFF" stroke="#D9E3EB" stroke-width="2"/>
+    <rect x="34" y="24" width="6" height="31" rx="3" fill="#057567" stroke="none" stroke-width="1.6"/>
+    <text x="54" y="48" font-size="27" fill="#122D47" font-weight="700" text-anchor="start">按共享交易状态划分 Venue</text>
+    <text x="1044" y="46" font-size="15" fill="#475F75" font-weight="600" text-anchor="end" letter-spacing="1.3">TICKWIRE   /   08    ·    PROPOSED</text>
+    <path d="M34 76 L1046 76" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
+  <g id="venue-ab">
+    <rect x="36" y="106" width="617" height="290" rx="13" fill="#E4F5F1" stroke="#057567" stroke-width="1.6"/>
+    <text x="60" y="147" font-size="22" fill="#057567" font-weight="700" text-anchor="start">Venue 1  /  执行进程 1</text>
+    <rect x="60" y="175" width="259" height="70" rx="11" fill="#FFFFFF" stroke="#057567" stroke-width="1.8"/>
+    <text x="189.5" y="217" font-size="20" fill="#057567" font-weight="700" text-anchor="middle">主账户 A</text>
+    <rect x="367" y="175" width="259" height="70" rx="11" fill="#FFFFFF" stroke="#057567" stroke-width="1.8"/>
+    <text x="496.5" y="217" font-size="20" fill="#057567" font-weight="700" text-anchor="middle">主账户 B</text>
+    <path d="M189 247 V272 H342 V298" fill="none" stroke="#057567" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr057567)"/>
+    <path d="M497 247 V272 H342" fill="none" stroke="#057567" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+    <circle cx="342" cy="272" r="4" fill="#057567"/>
+    <rect x="60" y="301" width="566" height="68" rx="11" fill="#FFFFFF" stroke="#057567" stroke-width="1.8"/>
+    <text x="343" y="342" font-size="20" fill="#057567" font-weight="700" text-anchor="middle">同一盘口 · 联合检查本地 STP</text>
+  </g>
+  <g id="venue-c">
+    <rect x="678" y="106" width="366" height="290" rx="13" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.6"/>
+    <text x="700" y="147" font-size="20" fill="#1765AA" font-weight="700" text-anchor="start">Venue 2  /  执行进程 2</text>
+    <rect x="700" y="175" width="322" height="70" rx="11" fill="#FFFFFF" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="861" y="217" font-size="20" fill="#1765AA" font-weight="700" text-anchor="middle">主账户 C</text>
+    <path d="M860 247 L860 298" fill="none" stroke="#1765AA" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr1765AA)"/>
+    <rect x="700" y="301" width="322" height="68" rx="11" fill="#FFFFFF" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="861" y="342" font-size="19" fill="#1765AA" font-weight="700" text-anchor="middle">独立管理交易状态</text>
+  </g>
+  <path d="M34 420 L1046 420" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="38" y="455" font-size="19" fill="#475F75" font-weight="500" text-anchor="start">部署示例。A 和 B 可能互相成交，C 不需要与它们共享实时交易状态。</text>
+</svg>

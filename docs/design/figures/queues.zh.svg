@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="572" viewBox="0 0 1080 572" xml:lang="zh" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+  <title id="title">广播行情与定向交易队列</title>
+  <desc id="desc">行情保留窗口允许覆盖。请求和回报分别使用禁止覆盖的 SPSC。</desc>
+  <defs>
+    <marker id="arr122D47" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#122D47"/></marker>
+    <marker id="arr1765AA" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1765AA"/></marker>
+    <marker id="arr057567" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#057567"/></marker>
+    <marker id="arr6A4DA6" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#6A4DA6"/></marker>
+    <marker id="arrA34B14" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#A34B14"/></marker>
+    <marker id="arr475F75" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#475F75"/></marker>
+  </defs>
+  <g id="heading">
+    <rect x="1" y="1" width="1078" height="570" rx="15" fill="#FFFFFF" stroke="#D9E3EB" stroke-width="2"/>
+    <rect x="34" y="24" width="6" height="31" rx="3" fill="#057567" stroke="none" stroke-width="1.6"/>
+    <text x="54" y="48" font-size="27" fill="#122D47" font-weight="700" text-anchor="start">广播行情与定向交易队列</text>
+    <text x="1044" y="46" font-size="15" fill="#475F75" font-weight="600" text-anchor="end" letter-spacing="1.3">TICKWIRE   /   04    ·    PROPOSED</text>
+    <path d="M34 76 L1046 76" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
+  <g id="retention">
+    <text x="38" y="119" font-size="22" fill="#1765AA" font-weight="700" text-anchor="start">BroadcastQueue</text>
+    <text x="1042" y="118" font-size="18" fill="#475F75" font-weight="400" text-anchor="end">示例 · 仅显示最近 8 条记录</text>
+    <path d="M241 145 L1032 145" fill="none" stroke="#1765AA" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr1765AA)"/>
+    <rect x="40" y="165" width="93" height="61" rx="7" fill="#FFF1E3" stroke="#F0D5B8" stroke-width="1.6"/>
+    <text x="86" y="204" font-size="23" fill="#A34B14" font-weight="700" text-anchor="middle">98</text>
+    <path d="M59 195 L113 195" fill="none" stroke="#A34B14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <rect x="140" y="165" width="93" height="61" rx="7" fill="#FFF1E3" stroke="#F0D5B8" stroke-width="1.6"/>
+    <text x="186" y="204" font-size="23" fill="#A34B14" font-weight="700" text-anchor="middle">99</text>
+    <path d="M159 195 L213 195" fill="none" stroke="#A34B14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    <rect x="240" y="165" width="93" height="61" rx="7" fill="#E9F3FD" stroke="#C7DDF3" stroke-width="1.6"/>
+    <text x="286" y="204" font-size="23" fill="#1765AA" font-weight="700" text-anchor="middle">100</text>
+    <rect x="340" y="165" width="93" height="61" rx="7" fill="#E9F3FD" stroke="#C7DDF3" stroke-width="1.6"/>
+    <text x="386" y="204" font-size="23" fill="#1765AA" font-weight="700" text-anchor="middle">101</text>
+    <rect x="440" y="165" width="93" height="61" rx="7" fill="#E9F3FD" stroke="#C7DDF3" stroke-width="1.6"/>
+    <text x="486" y="204" font-size="23" fill="#1765AA" font-weight="700" text-anchor="middle">102</text>
+    <rect x="540" y="165" width="93" height="61" rx="7" fill="#E9F3FD" stroke="#C7DDF3" stroke-width="1.6"/>
+    <text x="586" y="204" font-size="23" fill="#1765AA" font-weight="700" text-anchor="middle">103</text>
+    <rect x="640" y="165" width="93" height="61" rx="7" fill="#E9F3FD" stroke="#C7DDF3" stroke-width="1.6"/>
+    <text x="686" y="204" font-size="23" fill="#1765AA" font-weight="700" text-anchor="middle">104</text>
+    <rect x="740" y="165" width="93" height="61" rx="7" fill="#E9F3FD" stroke="#C7DDF3" stroke-width="1.6"/>
+    <text x="786" y="204" font-size="23" fill="#1765AA" font-weight="700" text-anchor="middle">105</text>
+    <rect x="840" y="165" width="93" height="61" rx="7" fill="#E9F3FD" stroke="#C7DDF3" stroke-width="1.6"/>
+    <text x="886" y="204" font-size="23" fill="#1765AA" font-weight="700" text-anchor="middle">106</text>
+    <rect x="940" y="165" width="93" height="61" rx="7" fill="#E9F3FD" stroke="#C7DDF3" stroke-width="1.6"/>
+    <text x="986" y="204" font-size="23" fill="#1765AA" font-weight="700" text-anchor="middle">107</text>
+    <path d="M86 258 L86 230" fill="none" stroke="#A34B14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arrA34B14)"/>
+    <text x="40" y="286" font-size="18" fill="#A34B14" font-weight="600" text-anchor="start">C · 错过 98</text>
+    <path d="M286 258 L286 230" fill="none" stroke="#1765AA" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr1765AA)"/>
+    <text x="286" y="286" font-size="18" fill="#1765AA" font-weight="600" text-anchor="middle">B · 等待 100</text>
+    <path d="M886 258 L886 230" fill="none" stroke="#1765AA" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr1765AA)"/>
+    <text x="886" y="286" font-size="18" fill="#1765AA" font-weight="600" text-anchor="middle">A · 等待 106</text>
+  </g>
+  <g id="channels">
+    <path d="M37 316 L1042 316" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+    <text x="38" y="355" font-size="22" fill="#057567" font-weight="700" text-anchor="start">SPSCQueue</text>
+    <text x="1042" y="355" font-size="18" fill="#475F75" font-weight="400" text-anchor="end">每对进程两条队列，未读消息禁止覆盖</text>
+    <rect x="39" y="384" width="215" height="143" rx="11" fill="#F3F7FA" stroke="#122D47" stroke-width="1.8"/>
+    <text x="146.5" y="462.5" font-size="22" fill="#122D47" font-weight="700" text-anchor="middle">策略进程</text>
+    <rect x="790" y="384" width="249" height="61" rx="11" fill="#E4F5F1" stroke="#057567" stroke-width="1.8"/>
+    <text x="914.5" y="421.5" font-size="22" fill="#057567" font-weight="700" text-anchor="middle">Execution</text>
+    <rect x="790" y="468" width="249" height="60" rx="11" fill="#F1EDFC" stroke="#6A4DA6" stroke-width="1.8"/>
+    <text x="914.5" y="505" font-size="22" fill="#6A4DA6" font-weight="700" text-anchor="middle">Report RX</text>
+    <path d="M256 415 L787 415" fill="none" stroke="#057567" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr057567)"/>
+    <text x="521" y="401" font-size="20" fill="#057567" font-weight="600" text-anchor="middle">交易请求 · 独立队列</text>
+    <path d="M788 498 L257 498" fill="none" stroke="#6A4DA6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr6A4DA6)"/>
+    <text x="521" y="484" font-size="20" fill="#6A4DA6" font-weight="600" text-anchor="middle">定向回报 · 独立队列</text>
+  </g>
+</svg>

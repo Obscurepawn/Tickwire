@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="724" viewBox="0 0 1080 724" xml:lang="zh" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+  <title id="title">行情、决策与订单回报</title>
+  <desc id="desc">行情和策略分进程。订单从策略进入执行线程，回报由 Report RX 提交给策略。</desc>
+  <defs>
+    <marker id="arr122D47" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#122D47"/></marker>
+    <marker id="arr1765AA" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1765AA"/></marker>
+    <marker id="arr057567" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#057567"/></marker>
+    <marker id="arr6A4DA6" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#6A4DA6"/></marker>
+    <marker id="arrA34B14" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#A34B14"/></marker>
+    <marker id="arr475F75" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#475F75"/></marker>
+  </defs>
+  <g id="heading">
+    <rect x="1" y="1" width="1078" height="722" rx="15" fill="#FFFFFF" stroke="#D9E3EB" stroke-width="2"/>
+    <rect x="34" y="24" width="6" height="31" rx="3" fill="#057567" stroke="none" stroke-width="1.6"/>
+    <text x="54" y="48" font-size="27" fill="#122D47" font-weight="700" text-anchor="start">行情、决策与订单回报</text>
+    <text x="1044" y="46" font-size="15" fill="#475F75" font-weight="600" text-anchor="end" letter-spacing="1.3">TICKWIRE   /   01    ·    PROPOSED</text>
+    <path d="M34 76 L1046 76" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
+  <g id="market-data">
+    <rect x="38" y="106" width="320" height="146" rx="12" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.6"/>
+    <text x="60" y="143" font-size="23" fill="#1765AA" font-weight="700" text-anchor="start">行情进程</text>
+    <text x="60" y="181" font-size="19" fill="#122D47" font-weight="400" text-anchor="start">公开行情接入与协议校验</text>
+    <text x="60" y="216" font-size="19" fill="#122D47" font-weight="400" text-anchor="start">多连接抢速与去重</text>
+  </g>
+  <g id="strategy">
+    <rect x="722" y="106" width="320" height="146" rx="12" fill="#E4F5F1" stroke="#057567" stroke-width="1.6"/>
+    <text x="744" y="143" font-size="23" fill="#057567" font-weight="700" text-anchor="start">策略进程</text>
+    <text x="744" y="181" font-size="19" fill="#122D47" font-weight="400" text-anchor="start">FlexModel · 本地订单簿</text>
+    <text x="744" y="216" font-size="19" fill="#122D47" font-weight="400" text-anchor="start">特征更新与交易决策</text>
+  </g>
+  <g id="market-paths">
+    <path d="M359 151 L719 151" fill="none" stroke="#1765AA" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr1765AA)"/>
+    <text x="540" y="141" font-size="20" fill="#1765AA" font-weight="600" text-anchor="middle">SHM  ·  BroadcastQueue</text>
+    <path d="M359 223 L719 223" fill="none" stroke="#475F75" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr475F75)" stroke-dasharray="7 7"/>
+    <text x="540" y="213" font-size="18" fill="#475F75" font-weight="600" text-anchor="middle">按需快照  ·  HTTP / TCP</text>
+  </g>
+  <g id="venue">
+    <rect x="38" y="353" width="1004" height="202" rx="14" fill="#F3F7FA" stroke="#D9E3EB" stroke-width="1.6"/>
+    <text x="60" y="389" font-size="21" fill="#122D47" font-weight="700" text-anchor="start">执行进程  /  Venue</text>
+    <rect x="60" y="410" width="305" height="116" rx="11" fill="#FFFFFF" stroke="#6A4DA6" stroke-width="1.8"/>
+    <text x="212.5" y="462" font-size="24" fill="#6A4DA6" font-weight="700" text-anchor="middle">Report RX</text>
+    <text x="212.5" y="490" font-size="18" fill="#475F75" font-weight="400" text-anchor="middle">私有事件与回报发布</text>
+    <rect x="715" y="410" width="305" height="116" rx="11" fill="#FFFFFF" stroke="#057567" stroke-width="1.8"/>
+    <text x="867.5" y="462" font-size="24" fill="#057567" font-weight="700" text-anchor="middle">Execution</text>
+    <text x="867.5" y="490" font-size="18" fill="#475F75" font-weight="400" text-anchor="middle">订单状态与风险检查</text>
+    <path d="M366 447 L712 447" fill="none" stroke="#6A4DA6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr6A4DA6)"/>
+    <text x="540" y="437" font-size="18" fill="#6A4DA6" font-weight="600" text-anchor="middle">Exchange Report SPSC</text>
+    <path d="M714 505 L368 505" fill="none" stroke="#057567" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr057567)"/>
+    <text x="540" y="495" font-size="18" fill="#057567" font-weight="600" text-anchor="middle">Local Report SPSC</text>
+  </g>
+  <g id="trading-paths">
+    <path d="M348 409 V307 H790 V255" fill="none" stroke="#6A4DA6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr6A4DA6)"/>
+    <text x="558" y="297" font-size="20" fill="#6A4DA6" font-weight="600" text-anchor="middle">SHM 回报  ·  SPSC</text>
+    <path d="M968 253 L968 407" fill="none" stroke="#057567" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr057567)"/>
+    <text x="945" y="303" font-size="18" fill="#057567" font-weight="600" text-anchor="end">SHM 请求</text>
+    <text x="945" y="327" font-size="18" fill="#057567" font-weight="600" text-anchor="end">SPSC</text>
+  </g>
+  <g id="exchange">
+    <path d="M126 613 L126 529" fill="none" stroke="#6A4DA6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr6A4DA6)"/>
+    <text x="151" y="592" font-size="18" fill="#6A4DA6" font-weight="600" text-anchor="start">订单与成交</text>
+    <path d="M811 528 L811 613" fill="none" stroke="#057567" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr057567)"/>
+    <path d="M931 613 L931 529" fill="none" stroke="#057567" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr057567)"/>
+    <text x="872" y="594" font-size="17" fill="#057567" font-weight="600" text-anchor="middle">请求 / 响应</text>
+    <rect x="60" y="616" width="305" height="72" rx="11" fill="#F3F7FA" stroke="#475F75" stroke-width="1.8"/>
+    <text x="212.5" y="659" font-size="21" fill="#475F75" font-weight="700" text-anchor="middle">交易所私有流</text>
+    <rect x="715" y="616" width="305" height="72" rx="11" fill="#F3F7FA" stroke="#475F75" stroke-width="1.8"/>
+    <text x="867.5" y="659" font-size="21" fill="#475F75" font-weight="700" text-anchor="middle">交易所下单通道</text>
+    <path d="M434 637 L489 637" fill="none" stroke="#475F75" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" marker-end="url(#arr475F75)"/>
+    <text x="508" y="643" font-size="17" fill="#475F75" font-weight="400" text-anchor="start">实时消息</text>
+    <path d="M434 668 L489 668" fill="none" stroke="#475F75" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" marker-end="url(#arr475F75)" stroke-dasharray="7 7"/>
+    <text x="508" y="674" font-size="17" fill="#475F75" font-weight="400" text-anchor="start">按需获取</text>
+  </g>
+</svg>

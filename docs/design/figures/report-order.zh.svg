@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="622" viewBox="0 0 1080 622" xml:lang="zh" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+  <title id="title">策略已收到成交，OMS 尚未更新</title>
+  <desc id="desc">私有流事件 41 对应发布序号 67。Execution 必须应用到 41 才能检查依赖请求。</desc>
+  <defs>
+    <marker id="arr122D47" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#122D47"/></marker>
+    <marker id="arr1765AA" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1765AA"/></marker>
+    <marker id="arr057567" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#057567"/></marker>
+    <marker id="arr6A4DA6" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#6A4DA6"/></marker>
+    <marker id="arrA34B14" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#A34B14"/></marker>
+    <marker id="arr475F75" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#475F75"/></marker>
+  </defs>
+  <g id="heading">
+    <rect x="1" y="1" width="1078" height="620" rx="15" fill="#FFFFFF" stroke="#D9E3EB" stroke-width="2"/>
+    <rect x="34" y="24" width="6" height="31" rx="3" fill="#057567" stroke="none" stroke-width="1.6"/>
+    <text x="54" y="48" font-size="27" fill="#122D47" font-weight="700" text-anchor="start">策略已收到成交，OMS 尚未更新</text>
+    <text x="1044" y="46" font-size="15" fill="#475F75" font-weight="600" text-anchor="end" letter-spacing="1.3">TICKWIRE   /   07    ·    PROPOSED</text>
+    <path d="M34 76 L1046 76" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
+  <g id="participants">
+    <path d="M171 157 L171 535" fill="none" stroke="#6A4DA6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+    <rect x="46" y="97" width="250" height="60" rx="11" fill="#F1EDFC" stroke="#6A4DA6" stroke-width="1.8"/>
+    <text x="171" y="134" font-size="21" fill="#6A4DA6" font-weight="700" text-anchor="middle">Report RX</text>
+    <path d="M540 157 L540 535" fill="none" stroke="#057567" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+    <rect x="415" y="97" width="250" height="60" rx="11" fill="#E4F5F1" stroke="#057567" stroke-width="1.8"/>
+    <text x="540" y="134" font-size="21" fill="#057567" font-weight="700" text-anchor="middle">Execution</text>
+    <path d="M909 157 L909 535" fill="none" stroke="#1765AA" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+    <rect x="784" y="97" width="250" height="60" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="909" y="134" font-size="21" fill="#1765AA" font-weight="700" text-anchor="middle">策略</text>
+  </g>
+  <g id="events">
+    <circle cx="53" cy="221" r="15" fill="#6A4DA6"/>
+    <text x="53" y="227" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+    <path d="M173 221 L537 221" fill="none" stroke="#6A4DA6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr6A4DA6)"/>
+    <text x="355" y="210" font-size="19" fill="#6A4DA6" font-weight="600" text-anchor="middle">成交 41 已成功入队</text>
+    <rect x="625" y="185" width="262" height="55" rx="8" fill="#FFF1E3" stroke="none" stroke-width="1.6"/>
+    <text x="756" y="220" font-size="18" fill="#A34B14" font-weight="600" text-anchor="middle">OMS 已应用到 40</text>
+    <rect x="330" y="249" width="424" height="44" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+    <circle cx="53" cy="298" r="15" fill="#6A4DA6"/>
+    <text x="53" y="304" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+    <path d="M173 298 L906 298" fill="none" stroke="#6A4DA6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr6A4DA6)"/>
+    <text x="539.5" y="287" font-size="19" fill="#6A4DA6" font-weight="600" text-anchor="middle">向策略发布  ·  事件 41，发布序号 67</text>
+    <circle cx="53" cy="372" r="15" fill="#1765AA"/>
+    <text x="53" y="378" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+    <path d="M907 372 L543 372" fill="none" stroke="#1765AA" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr1765AA)"/>
+    <text x="725" y="361" font-size="19" fill="#1765AA" font-weight="600" text-anchor="middle">required_report_seq = 41</text>
+    <text x="197" y="379" font-size="19" fill="#A34B14" font-weight="600" text-anchor="start">延后请求，继续处理回报</text>
+    <circle cx="53" cy="446" r="15" fill="#057567"/>
+    <text x="53" y="452" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+    <circle cx="540" cy="446" r="7" fill="#057567"/>
+    <text x="510" y="452" font-size="20" fill="#057567" font-weight="600" text-anchor="end">将成交 41 应用到 OMS</text>
+    <circle cx="53" cy="514" r="15" fill="#057567"/>
+    <text x="53" y="520" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+    <circle cx="540" cy="514" r="7" fill="#057567"/>
+    <text x="567" y="521" font-size="20" fill="#057567" font-weight="600" text-anchor="start">以更新后的状态检查请求</text>
+  </g>
+  <path d="M34 559 L1046 559" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="38" y="594" font-size="19" fill="#A34B14" font-weight="500" text-anchor="start">请求依赖私有流事件 41。发布序号也统计本地回报，只用于检查队列连续性。</text>
+</svg>
