@@ -1,6 +1,6 @@
 # Tickwire
 
-[简体中文](README.md) · **English** | [Design constraints](AGENTS.en.md)
+[简体中文](README.md) · **English** | [Design constraints](AGENTS.md)
 
 Tickwire targets ultra-low-latency, high-frequency cryptocurrency trading on AWS. Market data processes own subscriptions. Each strategy builds its own features and order books. Each execution process owns the trading state that its accounts must coordinate in real time.
 

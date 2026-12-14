@@ -1,6 +1,6 @@
 # Tickwire
 
-**简体中文** · [English](README.en.md) ｜ [设计约束索引](AGENTS.md)
+**简体中文** · [English](README.en.md) ｜ [设计约束索引（英文）](AGENTS.md)
 
 Tickwire 是面向 AWS 的超低延迟加密资产高频交易系统。行情进程按订阅流分片，策略进程独立维护特征和订单簿，执行进程集中管理需要实时协调的交易状态。
 
