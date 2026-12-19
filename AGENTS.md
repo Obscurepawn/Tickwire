@@ -1,6 +1,6 @@
 # Tickwire design constraints
 
-[Overview](README.en.md) · [Design RFC through Q83](docs/design/rfc.en.md) · [Open questions](docs/design/open-questions.en.md)
+[Overview](README.en.md) · [Design RFC](docs/design/rfc.en.md) · [Open questions](docs/design/open-questions.en.md) · [RFC rules](#rfc-rules)
 
 This index lists confirmed design constraints for developers and agents. Follow each ID for conditions, exceptions and examples. Acceptance scenarios describe expected behavior. The project is still in the requirements phase.
 
@@ -37,3 +37,33 @@ This index lists confirmed design constraints for developers and agents. Follow 
 - For reports, distinguish enqueueing, applying state and delivering the event. Use 41 and 67 in [EX-03](docs/design/execution.en.md#ex-03) to check the sequence domains.
 - For recovery, check queue takeover in [SHM-03](docs/design/shared-memory.en.md#shm-03) and continuity per stream in [MD-03](docs/design/market-data.en.md#md-03).
 - [Exchange rules](docs/design/exchange-constraints.en.md) explain the design. The [RFC](docs/design/rfc.en.md) separates confirmed behavior from [open decisions](docs/design/open-questions.en.md). Examples do not set production limits.
+
+<a name="rfc-rules"></a>
+
+## RFC authoring and maintenance
+
+### Choose the right document
+
+- Keep [RFC-0001](docs/design/rfc.en.md) as the living requirements baseline. Its decision index traces the discussion. The linked module sections define current behavior, conditions and exceptions.
+- Edit clarifications and corrections in place. Record a confirmed requirement in its defining section and link it from the baseline. Keep unresolved choices in [open questions](docs/design/open-questions.en.md).
+- Use a focused proposal for a disputed design or a change to a confirmed contract. Copy the [English](docs/design/rfc-template.en.md) and [Chinese](docs/design/rfc-template.md) templates into `docs/design/`.
+- Assign the next unused four-digit RFC number after RFC-0001. Use `rfc-NNNN-short-name.md` and `rfc-NNNN-short-name.en.md` in `docs/design/`. Link each version from the corresponding open item. Keep RFC numbers, discussion numbers and constraint IDs distinct.
+
+### Write a reviewable proposal
+
+1. State one decision, its motivation, affected constraint IDs, goals and exclusions. Show the smallest event sequence that exposes the problem.
+2. Compare the current behavior and feasible alternatives under the same workload. Explain the cost of the proposed choice.
+3. Identify state owners, visibility and ordering guarantees, failure scope and recovery where relevant. Cover compatibility, migration and rollback for changes to deployed interfaces or stored data.
+4. Specify observable outcomes for normal operation and at least one boundary or failure. Link [acceptance scenarios](docs/design/rfc.en.md#acceptance) when they already cover the case.
+5. For hot paths, account for allocation, copying, contention and cache access. Label targets, estimates and measurements separately. For latency results, report workload, hardware, build, clocks, units, measurement boundaries and the latency distribution.
+6. Cite primary evidence near each external claim. Pin code references to a revision. State which questions block the decision and which can wait for implementation.
+
+### Record decisions and check the change
+
+- Start proposals in `Draft`. Mark them `Accepted`, `Rejected` or `Withdrawn` only when the discussion or review records that outcome. Record the date, rationale and decision reference. Only accepted proposals change the requirements. Track implementation and test results separately.
+- Preserve resolved proposals. Link accepted decisions from the baseline and retain the disposition of rejected or withdrawn proposals with their discussion. For replacements, link both directions and identify the changed constraints. Mark an earlier proposal `Superseded` only when its entire scope has been replaced.
+- When a decision changes, update the baseline, affected module sections, open items and this constraint index together. Update the overview and diagrams if their claims change. Keep old anchors reachable. Never reuse an ID for unrelated behavior.
+- Keep this file English-only. Pair Chinese and English RFCs, including reciprocal navigation, matching anchors, statuses, defaults, examples and localized figures. State every essential guarantee in text.
+- Run `git diff --check`. Verify local links, fragments, translations and image paths, including new files. Render changed diagrams. Check each affected acceptance case against the new wording and report any unverified behavior.
+
+The template adapts [Rust’s comparison of alternatives](https://github.com/rust-lang/rfcs/blob/master/0000-template.md) and [Fuchsia’s performance and compatibility review](https://fuchsia.dev/fuchsia-src/contribute/governance/rfcs/TEMPLATE). The maintenance rules draw on [Kubernetes test and rollback planning](https://github.com/kubernetes/enhancements/blob/master/keps/NNNN-kep-template/README.md) and [Python’s decision history](https://peps.python.org/pep-0001/).

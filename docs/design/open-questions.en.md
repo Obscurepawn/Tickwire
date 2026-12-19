@@ -4,7 +4,7 @@
 
 <a name="q48"></a>
 
-[Q48 through Q83](rfc.en.md) now have design decisions. The questions below concern unresolved choices and validation. Examples do not set production defaults.
+The [decision index](rfc.en.md#decisions) covers Q48 through Q83. The questions below concern unresolved choices and validation. Examples do not set production defaults. Use the [proposal template](rfc-template.en.md) to bring a specific design to review.
 
 <a name="network"></a>
 
@@ -18,6 +18,8 @@ The [deployment requirements](../../README.en.md#sys-01) reserve at least one EN
 | Connection placement | Can the chosen instance and driver deliver traffic for each session to its owning core? What happens after reconnects? |
 | Protocols | Where do TCP, TLS, WebSocket, FIX sessions and SBE processing run? Which tasks may use the kernel? |
 | Time | Which hardware timestamps are available? What clock error and conversion overhead can measurements tolerate? |
+
+<a name="interfaces"></a>
 
 ## Open interface decisions
 
@@ -38,7 +40,11 @@ The [deployment requirements](../../README.en.md#sys-01) reserve at least one EN
 | P4 Validation design | Define correctness tests, fault injection, benchmarks, and acceptance thresholds. |
 | P5 Implementation | Build modules in dependency order. Run acceptance tests and optimize based on measurements. |
 
+<a name="validation"></a>
+
 ## Validation plan
+
+Compare only designs that pass the same [cross-module acceptance scenarios](rfc.en.md#acceptance). Report the start and end events, time source, units, workload and environment for each measurement. Identify whether data came from Mock Exchange, offline replay or live trading. Latency targets and pass thresholds remain open.
 
 - **Safe reads.** Zero-copy reads are the optimization goal. Include copies into preallocated local buffers in the benchmark. Both approaches must demonstrate safe concurrent access. If an overwrite occurs during a read, no partial batch may reach FlexModel.
 - **Polling multiple queues.** The performance target is 2–8 strategies per execution process. This range imposes no hard limit. Compare polling policies with identical core affinity, compiler flags, and workloads. Cover sparse traffic, concentrated bursts, and a single slow strategy. Measure P50, P99, and P99.9 latency, throughput, and queue backlog separately for order submission, cancellation, and report delivery.

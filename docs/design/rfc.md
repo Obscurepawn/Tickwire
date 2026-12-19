@@ -2,22 +2,64 @@
 
 **简体中文** · [English](rfc.en.md) ｜ [设计总览](../../README.md) · [约束索引（英文）](../../AGENTS.md) · [待决问题](open-questions.md)
 
-**需求基线 · 2026-12-20 · 截至 Q83**
+| 项目 | 当前状态 |
+| --- | --- |
+| 编号与状态 | `RFC-0001` · 已确认的需求基线，持续维护 · 更新于 2026-12-20 |
+| 决策依据 | [截至 Q47 的设计](https://github.com/Obscurepawn/Tickwire/commit/05dbc745d9c9b3fc3ea8c14c0f85f811013e542a)和[截至 Q83 的修订](https://github.com/Obscurepawn/Tickwire/commit/076f7b25b680b025d049f3ade4daa956557cc299) |
+| 实现进度 | P0 需求分析。尚无交易实现、实测延迟或已通过的验收测试 |
+| 阅读入口 | [设计取舍](#tradeoffs) · [验收场景](#acceptance) · [决定索引](#decisions) · [待决问题](open-questions.md) · [新提案模板](rfc-template.md) |
 
-项目处于需求分析阶段。以下决定描述系统应具备的行为。各模块文档给出适用条件、例外和验收场景。网络资源划分、字段布局、阈值及性能目标仍在[待决清单](open-questions.md)中。
+## 要解决的问题
+
+策略可能在执行线程更新持仓之前就收到成交。怎样让策略立即处理这笔成交，同时保证下一笔订单使用更新后的风控状态？同样的时序问题也出现在多路行情、批量决策和离线回放中。
+
+**正确性与低延迟同等重要。** 本文明确实时路径上哪些线程可以写入状态、更新何时可见、连续性失效时谁停止交易。具体约束以[约束索引](../../AGENTS.md)链接的章节为准。题号用于追溯讨论，约束编号用于定位当前规则。
+
+**首版不做**同一主账户下的多子账户协同、跨进程 IP 限流协调和中途检查点回放。[网络资源划分](open-questions.md#network)、[消息布局](open-questions.md#interfaces)和[性能目标](open-questions.md#validation)仍待决定。下文的序号和批次大小只用于说明行为。
 
 ## 从一笔成交追踪到下一笔请求
 
 ![Report RX 先提交回报 41，再以序号 67 发布。Execution 直接消费到 41，更新状态后检查新订单。](figures/report-order.zh.svg)
 
-1. Report RX 先向进程内队列提交成交 41。策略收到该成交时，策略回报队列的发布序号为 67。
-2. 策略更新持仓，随后收到一条行情。在下一个决策边界，框架自动给新请求附上依赖序号 41。
-3. 若 Execution 只应用到 40，它就从 Exchange Report SPSC 直接取出 41，更新交易状态后再检查请求。若无法消费到目标，立即按 [Fail-Closed 规则](execution.md#ex-04)处置。
+1. [Report RX](execution.md#ex-02) 先向 Exchange Report SPSC 提交成交 41，再向所属策略发布。该策略的 `publication_seq = 67`，其中还计入了本地回报。
+2. 策略更新持仓，随后收到一条行情。在下一个[决策边界](strategy.md#loop-01)，框架给依赖这笔成交的新请求附上 `required_report_seq = 41`。用 67 作依赖可能导致目标永远无法到达。
+3. 若 [Execution](execution.md#ex-03) 只应用到 40，它就在处理当前请求时读出 41，更新交易状态后再检查请求。核实提交位置后仍无法到达目标，立即按 [Fail-Closed 规则](execution.md#ex-04)处置。
 4. 离线回放按实盘记录的输入、时间和边界复现决策。[Mock Exchange](logging-replay.md#test-01) 另行按历史时序测试完整协议链路。
 
-此前确认的进程边界见[总览](../../README.md)，各模块约束见[共享内存](shared-memory.md)、[FlexModel](strategy.md)、[订单归属](execution.md)和[交易所规则](exchange-constraints.md)。下表索引 Q47 之后的决定，点击题号可查看相应章节。
+<a name="tradeoffs"></a>
 
-## 行情连续性与连接管理
+## 设计取舍
+
+| 已选行为 | 另一种做法会怎样 | 当前方案的代价 |
+| --- | --- | --- |
+| [行情广播允许覆盖](shared-memory.md#shm-01) | 等所有 Reader 消费完才能复用槽位，最慢的策略会拖住发布 | 每个 Reader 都要检测覆盖，在调用 Feature 前拒绝受损批次 |
+| [策略各自建簿](strategy.md#fx-01) | 跨进程共用可变 Book 需要协调读取时点和更新可见性 | 相同盘口会占用多份内存，多策略分别计算 |
+| [先提交回报，再直接发布](execution.md#ex-03) | 等 Execution 确认状态更新后再发布，策略会多等一次线程间交接 | 三条队列必须保持因果顺序。检查新订单前，Execution 可能需要先消费回报 |
+| [回放记录实际决策边界](logging-replay.md#replay-01) | 只记录每条队列的顺序，离线时可能在不同的事件后作出决策 | 策略录制需要额外带宽。必要输入有缺口时不能声明回放完整 |
+
+<a name="acceptance"></a>
+
+## 跨模块验收场景
+
+以下是测试设计。每行都给出可观察的结果，便于从结果定位到负责的模块。
+
+| 输入或故障 | 预期结果 | 约束 |
+| --- | --- | --- |
+| 重建队列后，流 A 能证明连续，流 B 无法证明连续 | Reader 废弃旧游标并重新定位。A 保留状态，B 及依赖它的特征失效。B 需要建簿时先缓存增量再取快照 | [SHM-03](shared-memory.md#shm-03) · [MD-03](market-data.md#md-03) · [MD-04](market-data.md#md-04) · [FX-03](strategy.md#fx-03) |
+| 同一轮有五笔独立成交，批次上限为三，无强制边界，下一轮为空 | 状态更新五次。在第三、第五笔后各决策一次。默认空轮不决策。回放必须重现这两个边界 | [MD-02](market-data.md#md-02) · [LOOP-02](strategy.md#loop-02) · [REPLAY-01](logging-replay.md#replay-01) |
+| 请求依赖 41，Execution 已连续应用到 42 | 直接检查订单，不重复应用 41，也不为这项依赖多消费一条回报 | [EX-03](execution.md#ex-03) |
+| 请求依赖 41，Execution 已应用到 40，核实提交位置后仍取不到 41 | 禁止发单并停止受影响的交易。不能无限等待或转入延后队列。紧急停单仍可用 | [EX-03](execution.md#ex-03) · [EX-04](execution.md#ex-04) |
+| 研究录制写盘失败，丢失一次影响决策的时钟读数 | 默认停止录制、告警并标明缺口。交易可继续，缺失区间不能通过确定性回放验收 | [TIME-02](time.md#time-02) · [LOG-02](logging-replay.md#log-02) · [REPLAY-01](logging-replay.md#replay-01) |
+
+延迟评估见[验证计划](open-questions.md#validation)。评估新方案时先核对同一组输入、状态和决策结果，再比较相同测量边界下的延迟。
+
+<a name="decisions"></a>
+
+## 决定索引
+
+[总览](../../README.md)给出进程边界。[交易所规则](exchange-constraints.md)解释账户和协议对设计的影响。以下保留 Q48–Q83 的讨论记录。链接指向相应约束，表中注明的候选实现仍待选择。
+
+### 行情连续性与连接管理
 
 | 题号 | 决定 |
 | --- | --- |
@@ -27,7 +69,7 @@
 | [Q51](market-data.md#md-03) | 等待期间默认不通知。可配置即时通知。确认缺口后两者都须恢复。 |
 | [Q52](market-data.md#md-05) | 记录连接质量，允许按配置淘汰和补充连接。 |
 
-## 录制、回放与事件粒度
+### 录制、回放与事件粒度
 
 | 题号 | 决定 |
 | --- | --- |
@@ -46,7 +88,7 @@
 | [Q65](logging-replay.md#replay-01) | 实盘和回放共用策略实现，回放禁止实盘发单。 |
 | [Q66](logging-replay.md#replay-01) | 从初始状态开始回放，第一版无中途检查点。 |
 
-## 时钟和调度
+### 时钟和调度
 
 | 题号 | 决定 |
 | --- | --- |
@@ -62,7 +104,7 @@
 | [Q76](strategy.md#loop-01) | 两阶段事件循环。轮询顺序、预算和决策边界可在编译期配置，录制实际边界。 |
 | [Q77](time.md#time-03) | 每个 Timer 独立选择错过周期时的策略。 |
 
-## 决策边界与回报依赖
+### 决策边界与回报依赖
 
 | 题号 | 决定 |
 | --- | --- |

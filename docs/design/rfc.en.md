@@ -2,22 +2,64 @@
 
 [简体中文](rfc.md) · **English** | [Overview](../../README.en.md) · [Constraint index](../../AGENTS.md) · [Open decisions](open-questions.en.md)
 
-**Requirements through Q83 · 2026-12-20**
+| Field | Current status |
+| --- | --- |
+| ID and status | `RFC-0001` · Living baseline of confirmed requirements · Updated 2026-12-20 |
+| Decision history | [Design through Q47](https://github.com/Obscurepawn/Tickwire/commit/05dbc745d9c9b3fc3ea8c14c0f85f811013e542a) and [revision through Q83](https://github.com/Obscurepawn/Tickwire/commit/076f7b25b680b025d049f3ade4daa956557cc299) |
+| Implementation | P0 requirements analysis. No trading implementation, latency measurements or completed acceptance tests yet. |
+| Navigation | [Trade-offs](#tradeoffs) · [Acceptance scenarios](#acceptance) · [Decision index](#decisions) · [Open questions](open-questions.en.md) · [Proposal template](rfc-template.en.md) |
 
-The architecture remains in the requirements phase. The decisions below describe expected behavior. Module documents define scope, exceptions and acceptance cases. [Open decisions](open-questions.en.md) cover network placement, field layouts, thresholds and performance targets.
+## Problem and scope
+
+A strategy can see a fill before Execution updates its position. How can it react immediately while the next order still uses current risk state? Similar ordering issues arise when merging feeds, batching decisions and replaying a session.
+
+**Correctness and low latency share top priority.** The design identifies who writes each state, when readers can use it and who stops trading after a gap. The sections linked from the [constraint index](../../AGENTS.md) define the rules. Question numbers trace the discussion. Constraint IDs locate the current contract.
+
+**The first release excludes** coordination of subaccounts under one master, cross-process coordination of IP rate limits and replay from checkpoints. [Network placement](open-questions.en.md#network), [message layouts](open-questions.en.md#interfaces) and [performance targets](open-questions.en.md#validation) remain open. Sequence numbers and batch sizes below are examples.
 
 ## Trace a request from a fill
 
 ![Report RX commits fill 41 before publication 67. Execution consumes through 41 before checking the next order.](figures/report-order.en.svg)
 
-1. Report RX commits fill 41 to the internal queue. The strategy receives it as publication 67.
-2. The strategy applies the fill and receives a market update. At the next decision boundary, the framework attaches dependency 41 to the new request.
-3. Execution has applied through 40. It reads 41 directly from the Exchange Report SPSC, updates trading state and checks the request. It must [fail closed](execution.en.md#ex-04) if it cannot reach the target.
+1. [Report RX](execution.en.md#ex-02) commits fill 41 to the Exchange Report SPSC before publishing it to the owning strategy. The strategy sees `publication_seq = 67` because its queue also carries local reports.
+2. The strategy applies the fill and receives a market update. At the next [decision boundary](strategy.en.md#loop-01), the framework attaches `required_report_seq = 41` to the dependent request. The private stream might never reach 67.
+3. [Execution](execution.en.md#ex-03) has applied through 40. It reads 41 inline and updates trading state before checking the request. If the target remains unreachable after checking the committed position, it must [fail closed](execution.en.md#ex-04).
 4. Replay uses recorded inputs, clock values and boundaries. [Mock Exchange](logging-replay.en.md#test-01) separately tests the full protocol path with historical timing.
 
-The [overview](../../README.en.md) covers process boundaries, [shared memory](shared-memory.en.md), [FlexModel](strategy.en.md), [order ownership](execution.en.md) and [exchange constraints](exchange-constraints.en.md). The following entries track decisions since Q47. Each question number links to its design section.
+<a name="tradeoffs"></a>
 
-## Feed continuity and connections
+## Design trade-offs
+
+| Decision | Alternative and consequence | Cost of the chosen design |
+| --- | --- | --- |
+| [Allow broadcast overwrites](shared-memory.en.md#shm-01) | Waiting for every reader lets the slowest strategy stall publication. | Each reader must detect overwrites and reject damaged batches before invoking features. |
+| [Build books per strategy](strategy.en.md#fx-01) | A mutable book shared across processes requires coordination of reads and update visibility. | Strategies spend memory and CPU maintaining independent copies. |
+| [Publish after enqueueing](execution.en.md#ex-03) | Waiting for Execution to acknowledge each update adds another handoff before the strategy sees the fill. | Three queues must preserve causal order. Execution may have to consume reports before checking an order. |
+| [Record actual decision boundaries](logging-replay.en.md#replay-01) | Per-queue ordering alone lets replay make decisions after different events. | Recording uses extra bandwidth. Missing inputs prevent the strategy from certifying a complete replay. |
+
+<a name="acceptance"></a>
+
+## Cross-module acceptance scenarios
+
+These scenarios describe planned tests. Each row links an observable outcome to its governing constraints.
+
+| Input or fault | Expected outcome | Constraints |
+| --- | --- | --- |
+| After queue replacement, only stream A can establish continuity. | Reposition the reader. Preserve A, invalidate B and its dependents. If B needs a book, buffer deltas before requesting a snapshot. | [SHM-03](shared-memory.en.md#shm-03) · [MD-03](market-data.en.md#md-03) · [MD-04](market-data.en.md#md-04) · [FX-03](strategy.en.md#fx-03) |
+| Five trades arrive in one round. The batch limit is three. No events force a decision. The next round is empty. | Update five times. Decide after trades three and five. Skip the empty round by default. Replay must reproduce both boundaries. | [MD-02](market-data.en.md#md-02) · [LOOP-02](strategy.en.md#loop-02) · [REPLAY-01](logging-replay.en.md#replay-01) |
+| An order requires 41. Execution has applied through 42. | Check the order directly. Do not reapply 41 or consume another report for this dependency. | [EX-03](execution.en.md#ex-03) |
+| An order requires 41. Execution has applied 40 and still cannot read 41 after checking the committed position. | Block submission and stop affected trading. Never spin indefinitely or defer the order. Keep the kill switch available. | [EX-03](execution.en.md#ex-03) · [EX-04](execution.en.md#ex-04) |
+| A disk write fails during research recording, losing a clock read that affects a decision. | By default, stop recording, alert and mark the gap. Trading can continue. The incomplete interval fails replay validation. | [TIME-02](time.en.md#time-02) · [LOG-02](logging-replay.en.md#log-02) · [REPLAY-01](logging-replay.en.md#replay-01) |
+
+Use the [validation plan](open-questions.en.md#validation) for latency studies. Verify equivalent inputs, state and decisions before comparing latency across the same measurement boundaries.
+
+<a name="decisions"></a>
+
+## Decision index
+
+The [overview](../../README.en.md) describes process boundaries. [Exchange rules](exchange-constraints.en.md) explain account and protocol constraints. The following entries trace Q48–Q83 to the relevant sections. Implementation options remain open where indicated.
+
+### Feed continuity and connections
 
 | Question | Decision |
 | --- | --- |
@@ -27,7 +69,7 @@ The [overview](../../README.en.md) covers process boundaries, [shared memory](sh
 | [Q51](market-data.en.md#md-03) | No warning during the wait by default. Immediate warnings are configurable. Both modes recover after a confirmed gap. |
 | [Q52](market-data.en.md#md-05) | Track connection quality and allow configurable replacement. |
 
-## Recording, replay and event granularity
+### Recording, replay and event granularity
 
 | Question | Decision |
 | --- | --- |
@@ -46,7 +88,7 @@ The [overview](../../README.en.md) covers process boundaries, [shared memory](sh
 | [Q65](logging-replay.en.md#replay-01) | Live and replay share strategy code. Replay cannot submit live orders. |
 | [Q66](logging-replay.en.md#replay-01) | Replay starts from the initial state. The first release has no checkpoints. |
 
-## Clocks and scheduling
+### Clocks and scheduling
 
 | Question | Decision |
 | --- | --- |
@@ -62,7 +104,7 @@ The [overview](../../README.en.md) covers process boundaries, [shared memory](sh
 | [Q76](strategy.en.md#loop-01) | Configure order, budgets and boundaries at compile time. Update state before deciding. Record the actual boundaries. |
 | [Q77](time.en.md#time-03) | Configure missed periods separately for each timer. |
 
-## Decision boundaries and report dependencies
+### Decision boundaries and report dependencies
 
 | Question | Decision |
 | --- | --- |
