@@ -1,6 +1,6 @@
 # Strategy framework and FlexModel
 
-[简体中文](strategy.md) · **English** | [Overview](../../README.en.md) · [Market data](market-data.en.md) · [Execution](execution.en.md)
+[简体中文](strategy.md) · **English** | [Design RFC](rfc.en.md) · [Market data](market-data.en.md) · [Clocks](time.en.md) · [Execution](execution.en.md)
 
 Only the strategy framework builds and maintains features, including the order book. Market data processes publish protocol events. Execution owns orders and risk state. A strategy may track orders from reports, but only the Execution thread updates the authoritative state inside Tickwire.
 
@@ -36,9 +36,44 @@ For example, once market A’s book recovers, its midpoint can be calculated fro
 
 Feature readiness alone never clears a kill switch. [Execution recovery rules](execution.en.md) determine when trading can resume.
 
+<a name="loop-01"></a>
+
+## Two-phase event loop
+
+**Every logical event advances state. Only a decision boundary invokes the strategy’s trading logic.** Both phases run on the same strategy thread. One round can contain several decisions.
+
+1. **Update state.** Process each event in dispatch order. Update FlexModel, feature validity and local strategy state. Evaluations needed by event handlers can run here.
+2. **Decide.** Finish all updates through the boundary before invoking the strategy. The strategy queries features as needed and decides whether to submit orders. The framework schedules the callback. A callback may produce no orders.
+
+![Five updates yield five decisions in per-event mode, two with a batch limit of three, or one per round.](figures/event-loop.en.svg)
+
+Configure these three dimensions independently at compile time.
+
+| Setting | Scope |
+| --- | --- |
+| Polling Order | Order in which the loop checks market data, reports, local timers and other sources. No single priority order is prescribed. |
+| Polling Budget | Consumption limit by event category, counted in logical events |
+| Decision Boundary | Per event, queue, category, round or bounded batch. Select by source or category. Specific events can force a decision. |
+
+For example, a fill can close a batch early. The decision must reflect the fill and all earlier dispatched updates. Later events cannot affect that decision. The [kill switch](execution.en.md#ex-04) keeps its independent control path.
+
+<a name="loop-02"></a>
+
+## Polling budgets and batch limits
+
+Suppose a record holds five independent trades and the budget allows two more. Process the first two and resume at the third on the next visit. Protect the remaining data or detect overwrites before consuming it. Never reuse an overwritten SHM reference. One logical DepthDiff counts once and applies atomically, even with hundreds of levels.
+
+The batch size is a ceiling. At the end of a round, decide immediately on any remaining nonempty batch. Empty polls produce no decision by default. A [timer](time.en.md#time-03) can trigger periodic work.
+
+Each event has a fixed `event_time()`. Each decision has its own `decision_time()`. Record the [actual decision boundaries](logging-replay.en.md#replay-01). Even with identical event order, queue availability can differ between rounds.
+
+The framework tracks reports already reflected in strategy state. An order based on a fill must carry the corresponding [`required_report_seq`](execution.en.md#ex-03), even across several decision boundaries.
+
 ## Acceptance scenarios
 
 - A strategy that uses only trades builds no book and needs no depth subscription.
 - Each book applies a complete multi-level DepthDiff once. Dependent features see the book after all levels have changed.
 - Two distinct trades with identical prices and quantities advance the window twice. Repeated queries never advance it.
 - A confirmed gap invalidates dependent nodes. Independent nodes on another continuous stream keep their state.
+- Without forced boundaries, five events in one round produce five updates in all three modes. Per-event decisions, batches of three and per-round decisions yield five, two and one calls respectively. The next empty round produces none by default.
+- A strategy receives fill 41, processes a market update and then submits an order. The intervening market event must not erase the dependency on fill 41.

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="515" viewBox="0 0 1080 515" xml:lang="zh" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+  <title id="title">最早收齐的连接不一定胜出</title>
+  <desc id="desc">A 在 100 ns 收齐消息，350 ns 完成校验。B 在 120 ns 收齐，250 ns 先通过校验，因此选 B。</desc>
+  <defs>
+    <marker id="arr122D47" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#122D47"/></marker>
+    <marker id="arr1765AA" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1765AA"/></marker>
+    <marker id="arr057567" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#057567"/></marker>
+    <marker id="arr6A4DA6" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#6A4DA6"/></marker>
+    <marker id="arrA34B14" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#A34B14"/></marker>
+    <marker id="arr475F75" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#475F75"/></marker>
+  </defs>
+  <g id="heading">
+    <rect x="1" y="1" width="1078" height="513" rx="15" fill="#FFFFFF" stroke="#D9E3EB" stroke-width="2"/>
+    <rect x="34" y="24" width="6" height="31" rx="3" fill="#057567" stroke="none" stroke-width="1.6"/>
+    <text x="54" y="48" font-size="27" fill="#122D47" font-weight="700" text-anchor="start">最早收齐的连接不一定胜出</text>
+    <text x="1044" y="46" font-size="15" fill="#475F75" font-weight="600" text-anchor="end" letter-spacing="1.3">TICKWIRE   /   10    ·    PROPOSED</text>
+    <path d="M34 76 L1046 76" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
+  <g id="time-axis">
+    <text x="42" y="124" font-size="19" fill="#475F75" font-weight="600" text-anchor="start">示例时间轴</text>
+    <path d="M215 144 L1034 144" fill="none" stroke="#475F75" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" marker-end="url(#arr475F75)"/>
+    <text x="215" y="124" font-size="18" fill="#475F75" font-weight="500" text-anchor="middle">0</text>
+    <path d="M215 141 L215 399" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke-dasharray="7 7"/>
+    <text x="429" y="124" font-size="18" fill="#475F75" font-weight="500" text-anchor="middle">100</text>
+    <path d="M429 141 L429 399" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke-dasharray="7 7"/>
+    <text x="643" y="124" font-size="18" fill="#475F75" font-weight="500" text-anchor="middle">200</text>
+    <path d="M643 141 L643 399" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke-dasharray="7 7"/>
+    <text x="857" y="124" font-size="18" fill="#475F75" font-weight="500" text-anchor="middle">300</text>
+    <path d="M857 141 L857 399" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke-dasharray="7 7"/>
+    <text x="964" y="124" font-size="18" fill="#475F75" font-weight="500" text-anchor="middle">350</text>
+    <path d="M964 141 L964 399" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke-dasharray="7 7"/>
+    <text x="1040" y="124" font-size="17" fill="#475F75" font-weight="600" text-anchor="end">ns</text>
+  </g>
+  <g id="other">
+    <text x="43" y="236" font-size="21" fill="#1765AA" font-weight="650" text-anchor="start">连接 A</text>
+    <path d="M215 229 L429 229" fill="none" stroke="#1765AA" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 7"/>
+    <rect x="429" y="215" width="535" height="28" rx="5" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.5"/>
+    <circle cx="429" cy="229" r="7" fill="#1765AA"/>
+    <circle cx="964" cy="229" r="7" fill="#1765AA"/>
+    <rect x="356" y="175" width="146" height="31" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+    <rect x="909" y="175" width="110" height="31" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+    <text x="429" y="198" font-size="18" fill="#1765AA" font-weight="600" text-anchor="middle">收齐 100</text>
+    <text x="964" y="198" font-size="18" fill="#1765AA" font-weight="600" text-anchor="middle">可发布 350</text>
+    <text x="696.5" y="235" font-size="17" fill="#1765AA" font-weight="650" text-anchor="middle">解码与校验</text>
+  </g>
+  <g id="winner">
+    <text x="43" y="355" font-size="21" fill="#057567" font-weight="650" text-anchor="start">连接 B</text>
+    <path d="M215 348 L471.8 348" fill="none" stroke="#057567" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="7 7"/>
+    <rect x="471.8" y="334" width="278.2" height="28" rx="5" fill="#E4F5F1" stroke="#057567" stroke-width="1.5"/>
+    <circle cx="471.8" cy="348" r="7" fill="#057567"/>
+    <circle cx="750" cy="348" r="7" fill="#057567"/>
+    <rect x="398.8" y="294" width="146" height="31" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+    <rect x="695" y="294" width="110" height="31" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+    <text x="471.8" y="317" font-size="18" fill="#057567" font-weight="600" text-anchor="middle">收齐 120</text>
+    <text x="750" y="317" font-size="18" fill="#057567" font-weight="600" text-anchor="middle">可发布 250</text>
+    <text x="610.9" y="354" font-size="17" fill="#057567" font-weight="650" text-anchor="middle">解码与校验</text>
+    <path d="M760 348 L833 348" fill="none" stroke="#057567" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr057567)"/>
+    <rect x="841" y="320" width="188" height="56" rx="9" fill="#057567" stroke="none" stroke-width="1.5"/>
+    <text x="935" y="355" font-size="20" fill="#FFFFFF" font-weight="650" text-anchor="middle">选 B · 120 ns</text>
+  </g>
+  <path d="M34 452 L1046 452" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="38" y="489" font-size="19" fill="#057567" font-weight="500" text-anchor="start">B 在 250 ns 先具备发布条件。事件保留 B 的接收时间 120 ns。示例不代表实测延迟。</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="590" viewBox="0 0 1080 590" xml:lang="zh" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+  <title id="title">复现实盘所见的事件和决策边界</title>
+  <desc id="desc">实盘中的行情 A 和 Timer 导致第一次决策。行情 B 导致第二次决策。回放按录制的顺序和边界验证结果。</desc>
+  <defs>
+    <marker id="arr122D47" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#122D47"/></marker>
+    <marker id="arr1765AA" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1765AA"/></marker>
+    <marker id="arr057567" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#057567"/></marker>
+    <marker id="arr6A4DA6" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#6A4DA6"/></marker>
+    <marker id="arrA34B14" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#A34B14"/></marker>
+    <marker id="arr475F75" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#475F75"/></marker>
+  </defs>
+  <g id="heading">
+    <rect x="1" y="1" width="1078" height="588" rx="15" fill="#FFFFFF" stroke="#D9E3EB" stroke-width="2"/>
+    <rect x="34" y="24" width="6" height="31" rx="3" fill="#057567" stroke="none" stroke-width="1.6"/>
+    <text x="54" y="48" font-size="27" fill="#122D47" font-weight="700" text-anchor="start">复现实盘所见的事件和决策边界</text>
+    <text x="1044" y="46" font-size="15" fill="#475F75" font-weight="600" text-anchor="end" letter-spacing="1.3">TICKWIRE   /   11    ·    PROPOSED</text>
+    <path d="M34 76 L1046 76" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
+  <g id="live">
+    <text x="38" y="120" font-size="21" fill="#122D47" font-weight="650" text-anchor="start">实盘  /  策略实际处理的顺序</text>
+    <rect x="39" y="144" width="167" height="60" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="122.5" y="181" font-size="20" fill="#1765AA" font-weight="700" text-anchor="middle">行情 A</text>
+    <path d="M208 174 L245 174" fill="none" stroke="#475F75" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr475F75)"/>
+    <rect x="248" y="144" width="167" height="60" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="331.5" y="181" font-size="20" fill="#1765AA" font-weight="700" text-anchor="middle">Timer</text>
+    <path d="M417 174 L454 174" fill="none" stroke="#475F75" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr475F75)"/>
+    <rect x="457" y="144" width="167" height="60" rx="11" fill="#E4F5F1" stroke="#057567" stroke-width="1.8"/>
+    <text x="540.5" y="181" font-size="20" fill="#057567" font-weight="700" text-anchor="middle">决策 1</text>
+    <path d="M626 174 L663 174" fill="none" stroke="#475F75" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr475F75)"/>
+    <rect x="666" y="144" width="167" height="60" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="749.5" y="181" font-size="20" fill="#1765AA" font-weight="700" text-anchor="middle">行情 B</text>
+    <path d="M835 174 L872 174" fill="none" stroke="#475F75" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr475F75)"/>
+    <rect x="875" y="144" width="167" height="60" rx="11" fill="#E4F5F1" stroke="#057567" stroke-width="1.8"/>
+    <text x="958.5" y="181" font-size="20" fill="#057567" font-weight="700" text-anchor="middle">决策 2</text>
+  </g>
+  <g id="record">
+    <path d="M45 212 V225 H1035 V212" fill="none" stroke="#475F75" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+    <path d="M540 225 L540 251" fill="none" stroke="#475F75" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr475F75)"/>
+    <rect x="39" y="255" width="1002" height="94" rx="12" fill="#F3F7FA" stroke="#D9E3EB" stroke-width="1.5"/>
+    <text x="540" y="292" font-size="22" fill="#122D47" font-weight="700" text-anchor="middle">策略二进制日志</text>
+    <text x="540" y="326" font-size="19" fill="#475F75" font-weight="450" text-anchor="middle">完整输入  ·  实际分发顺序  ·  时间读数  ·  决策边界</text>
+    <path d="M540 351 L540 399" fill="none" stroke="#475F75" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr475F75)"/>
+  </g>
+  <g id="replay">
+    <rect x="39" y="402" width="258" height="85" rx="11" fill="#F3F7FA" stroke="#475F75" stroke-width="1.8"/>
+    <text x="168" y="438.5" font-size="21" fill="#475F75" font-weight="700" text-anchor="middle">初始状态与配置</text>
+    <text x="168" y="466.5" font-size="18" fill="#475F75" font-weight="400" text-anchor="middle">匹配实盘构建与环境</text>
+    <rect x="386" y="402" width="308" height="85" rx="11" fill="#F1EDFC" stroke="#6A4DA6" stroke-width="1.8"/>
+    <text x="540" y="438.5" font-size="21" fill="#6A4DA6" font-weight="700" text-anchor="middle">Replay Runtime</text>
+    <text x="540" y="466.5" font-size="18" fill="#475F75" font-weight="400" text-anchor="middle">复用同一份策略</text>
+    <rect x="783" y="402" width="258" height="85" rx="11" fill="#E4F5F1" stroke="#057567" stroke-width="1.8"/>
+    <text x="912" y="438.5" font-size="21" fill="#057567" font-weight="700" text-anchor="middle">核对结果</text>
+    <text x="912" y="466.5" font-size="18" fill="#475F75" font-weight="400" text-anchor="middle">特征、指令与顺序</text>
+    <path d="M299 444 L383 444" fill="none" stroke="#475F75" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr475F75)"/>
+    <path d="M696 444 L780 444" fill="none" stroke="#475F75" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr475F75)"/>
+  </g>
+  <path d="M34 527 L1046 527" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="38" y="564" font-size="19" fill="#A34B14" font-weight="500" text-anchor="start">回放禁止向交易所发单。若将行情 B 提前到第一次决策前，即使最后盘口相同，验证也应失败。</text>
+</svg>

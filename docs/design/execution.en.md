@@ -2,7 +2,7 @@
 
 [简体中文](execution.md) · **English** | [Overview](../../README.en.md) · [Shared memory](shared-memory.en.md) · [Exchange rules](exchange-constraints.en.md)
 
-In the first release, each execution process has two hot-path threads, each on a dedicated physical core. **Only Execution updates core trading state. Only Report RX writes to the queues that deliver reports to strategies.** A strategy can receive a fill before Execution updates the order. A request that depends on that fill must wait until Execution applies it.
+In the first release, each execution process has two hot-path threads, each on a dedicated physical core. **Only Execution updates core trading state. Only Report RX writes to the queues that deliver reports to strategies.** A strategy can receive a fill before Execution updates the order. Execution must apply that fill before checking a dependent request.
 
 <a name="ex-01"></a>
 
@@ -34,7 +34,9 @@ The diagram shows fills arriving over a private WebSocket. Some exchanges delive
 
 <a name="ex-03"></a>
 
-## How a strategy declares a report dependency
+## How the strategy framework tracks report dependencies
+
+When a strategy incorporates a private report into its state, the strategy framework records the report’s `exchange_event_seq`. It tracks progress separately for each execution instance, private stream, and restart epoch. Only numbers from the same instance, stream, and epoch are comparable. The framework retains this progress across decisions. When submitting an order, it automatically sets `required_report_seq` to the latest applicable sequence number.
 
 | Sequence | Scope and purpose |
 |---|---|
@@ -43,14 +45,18 @@ The diagram shows fills arriving over a private WebSocket. Some exchanges delive
 | `last_applied_report_seq` | Highest event number Execution has applied without gaps on the corresponding private stream |
 | `required_report_seq` | Private event number required by a request, scoped to the same execution instance, stream, and epoch |
 
-Progress is comparable only within the same execution instance, stream, and epoch. Even within one instance, a request must never depend on `publication_seq`. It counts local reports, so the private stream may never reach that number.
+One private stream can carry reports for several strategies. Suppose events 39 and 41 belong to strategy A and event 40 belongs to B. The jump in `exchange_event_seq` from 39 to 41 alone does not imply that A missed a report. A checks its own `publication_seq` for gaps in delivery. This number includes local reports, so the private stream may never reach it. A request must never depend on `publication_seq`.
+
+If `last_applied_report_seq < required_report_seq`, Execution consumes reports in order from the Exchange Report SPSC while handling the current order. This requires no separate Deferred Request Queue. Execution advances `last_applied_report_seq` only after completing each report’s updates to the OMS, RMS, STP, and other trading state. Once it reaches the target, Execution checks the current order against the updated state. The independent Kill Switch must be able to stop trading without waiting for Execution to reach the target.
+
+Report RX must commit each report to the Exchange Report SPSC before publishing it to the strategy’s report queue. The strategy incorporates the report into its state before submitting a dependent order through the request queue. All three queues must preserve this causal order through their commit and memory ordering guarantees. When Execution reads the request, the report must already be committed. If Execution cannot consume reports through the target, it must [fail closed](#ex-04). It must never spin indefinitely.
 
 ![The strategy receives fill 41 as publication 67. Execution has applied 40 and must apply 41 before checking the dependent request.](figures/report-order.en.svg)
 
-1. The strategy receives a fill with `exchange_event_seq = 41` and `publication_seq = 67`.
-2. The strategy submits a request that depends on the fill and sets `required_report_seq = 41`.
-3. Execution has applied events through 40. It defers the request and continues consuming reports.
-4. Once Execution has applied every event through 41, it checks the request against the updated state.
+1. Strategy A incorporates a fill with `exchange_event_seq = 41` and `publication_seq = 67` into its state.
+2. The next market update triggers an order from A. The framework automatically sets `required_report_seq = 41` on the request.
+3. Execution has applied all events through 40. It reads fill 41 directly from the Exchange Report SPSC.
+4. Execution completes the state updates for fill 41, advances `last_applied_report_seq` to 41, then checks the order.
 
 <a name="ex-04"></a>
 
@@ -62,7 +68,9 @@ The Kill Switch supports multiple scopes. Its notification path operates indepen
 |---|---|
 | Strategy A overruns its market data queue. Strategy B shares the account and instrument. | By default, stop A across all its Venues. Cancel A’s orders and leave B’s orders intact. |
 | The request queue is full and the Manager has exited. | The request fails explicitly. The independent stop signal still works. |
+| A request requires 41. Execution has applied 40 and cannot read 41 after checking the committed position. | Block the order and fail closed for the affected scope. Never spin indefinitely or enqueue the request for later. |
+| A request requires 41 and Execution has applied through 42. | Check the order directly. Do not reapply 41 or consume another report to satisfy the dependency. |
 | A’s report queue fills up and the failure is isolated. | Preserve unread reports. Stop A. Continue processing B’s requests and exchange events. |
 | A private stream disconnects or internal delivery fails, leaving the entire Venue’s state uncertain. | Stop the affected Venue. Reconcile unknown states. Sending a cancellation does not confirm it succeeded. |
 
-**Open decisions** include sequence field layouts, scheduling of deferred requests, and how Report RX obtains the ownership mapping. Recovery protocols for report gaps and process restarts also remain open.
+**Open decisions** include field layouts and how Report RX obtains the ownership mapping. Recovery protocols for report gaps and process restarts also remain open. Interface design will determine whether the logical cursor of the Exchange Report SPSC can represent `required_report_seq` directly.

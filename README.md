@@ -1,10 +1,10 @@
 # Tickwire
 
-**简体中文** · [English](README.en.md) ｜ [设计约束索引（英文）](AGENTS.md)
+**简体中文** · [English](README.en.md) ｜ [设计 RFC](docs/design/rfc.md) · [设计约束索引（英文）](AGENTS.md)
 
 Tickwire 是面向 AWS 的超低延迟加密资产高频交易系统。行情进程按订阅流分片，策略进程独立维护特征和订单簿，执行进程集中管理需要实时协调的交易状态。
 
-**设计状态 · 2026-12-15**　当前处于需求分析阶段（P0）。本文档记录讨论至 Q47 已确认的约束及其验收场景，尚无交易实现或实测延迟数据。[未决问题](docs/design/open-questions.md)从 Q48 继续，包含尚未选定的实现方案。
+**设计状态 · 2026-12-20**　当前处于需求分析阶段（P0）。[设计 RFC](docs/design/rfc.md) 汇总截至 Q83 的决定与验收场景。正确性与低延迟并列为首要目标。仓库尚无交易实现或实测延迟数据。下一轮讨论 [DPDK 与 AWS 网络资源](docs/design/open-questions.md#network)。
 
 ## 一条行情如何触发交易
 
@@ -13,9 +13,9 @@ Tickwire 是面向 AWS 的超低延迟加密资产高频交易系统。行情进
 图中画出一条交易路径。策略可直接读取多个行情队列，多个策略也可共享一个执行进程。共享内存（SHM）的 Manager 负责注册与发现。正常读写和紧急停单都不依赖它在线。
 
 1. 行情进程验证交易所序列并发布完整的逻辑事件。订阅同一条流的多条连接在进程内抢速。行情进程不建簿。
-2. 策略 Framework 将按需取得的快照与增量衔接，按编译期依赖图更新本地 Feature。OrderBook 也是可选 Feature。
-3. 策略通过专属请求队列提交指令。Execution 线程处理完该请求依赖的回报后，再做风控、限流和防自成交检查。它管理订单的完整生命周期。
-4. Report RX 线程先将私有流事件交给 Execution 线程，再直接向所属策略发布，无需等待订单状态更新。本地拒单和下单通道的响应也由 Report RX 统一发布。[回报依赖](docs/design/execution.md)保证策略看见成交后发出的关联请求不会基于过期状态执行。
+2. 策略 Framework 将快照与增量衔接，逐事件更新本地 Feature。OrderBook 也是可选 Feature。到达[决策边界](docs/design/strategy.md#loop-01)后，策略才决定是否发单。
+3. Framework 在发单时自动附上回报依赖。若 Execution 线程的状态落后，它直接从进程内队列应用已提交的回报，再检查当前请求。无法追到目标时停止受影响的交易。
+4. Report RX 线程先向 Execution 成功提交私有流事件，再直接向所属策略发布，无须等待订单状态更新。本地拒单和下单通道响应也由它发布。[回报依赖](docs/design/execution.md#ex-03)解释了下一笔请求怎样使用正确的订单和风控状态。
 
 ## 如何划分进程
 
@@ -41,8 +41,10 @@ Tickwire 是面向 AWS 的超低延迟加密资产高频交易系统。行情进
 | 文档 | 主要问题 |
 | --- | --- |
 | [行情与同步](docs/design/market-data.md) | 哪些事件进入 SHM，快照如何衔接，如何区分乱序、缺口和重置 |
-| [策略与 FlexModel](docs/design/strategy.md) | 谁维护 Book，怎样裁剪 Feature，什么条件下特征才有效 |
+| [策略与 FlexModel](docs/design/strategy.md) | 谁维护 Book，怎样裁剪 Feature，何时更新状态与决策 |
+| [时间戳与定时器](docs/design/time.md) | 怎样区分收包、事件与决策时间，如何处理错过的定时周期 |
+| [日志与确定性回放](docs/design/logging-replay.md) | 如何复现策略指令，Mock Exchange 怎样验证端到端链路 |
 | [共享内存](docs/design/shared-memory.md) | 谁读写每条队列，慢消费者、队列满和管理进程退出时怎么办 |
 | [执行与回报](docs/design/execution.md) | 账户如何分片，哪个线程修改订单状态，如何处理先到的成交回报 |
 | [交易所约束](docs/design/exchange-constraints.md) | 哪些交易所规则影响 Venue 的划分及协议选择 |
-| [待决问题与验证计划](docs/design/open-questions.md) | Q48–Q53 及后续设计阶段还需决定什么 |
+| [待决问题与验证计划](docs/design/open-questions.md) | 网络拓扑、容量、接口与性能还需验证什么 |

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="592" viewBox="0 0 1080 592" xml:lang="zh" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+  <title id="title">每条事件都更新，决策次数由边界决定</title>
+  <desc id="desc">五个事件按相同顺序更新。逐事件、每批最多三条、整轮时分别决策五次、两次和一次。</desc>
+  <defs>
+    <marker id="arr122D47" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#122D47"/></marker>
+    <marker id="arr1765AA" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1765AA"/></marker>
+    <marker id="arr057567" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#057567"/></marker>
+    <marker id="arr6A4DA6" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#6A4DA6"/></marker>
+    <marker id="arrA34B14" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#A34B14"/></marker>
+    <marker id="arr475F75" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#475F75"/></marker>
+  </defs>
+  <g id="heading">
+    <rect x="1" y="1" width="1078" height="590" rx="15" fill="#FFFFFF" stroke="#D9E3EB" stroke-width="2"/>
+    <rect x="34" y="24" width="6" height="31" rx="3" fill="#057567" stroke="none" stroke-width="1.6"/>
+    <text x="54" y="48" font-size="27" fill="#122D47" font-weight="700" text-anchor="start">每条事件都更新，决策次数由边界决定</text>
+    <text x="1044" y="46" font-size="15" fill="#475F75" font-weight="600" text-anchor="end" letter-spacing="1.3">TICKWIRE   /   09    ·    PROPOSED</text>
+    <path d="M34 76 L1046 76" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
+  <g id="legend">
+    <rect x="38" y="99" width="42" height="34" rx="6" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.5"/>
+    <text x="59" y="123" font-size="19" fill="#1765AA" font-weight="700" text-anchor="middle">E</text>
+    <text x="92" y="123" font-size="19" fill="#122D47" font-weight="550" text-anchor="start">更新一个逻辑事件</text>
+    <circle cx="363" cy="116" r="15" fill="#057567"/>
+    <text x="363" y="122" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">D</text>
+    <text x="392" y="123" font-size="19" fill="#122D47" font-weight="550" text-anchor="start">基于此前的全部更新决策</text>
+    <text x="1042" y="123" font-size="18" fill="#475F75" font-weight="450" text-anchor="end">一轮 · 五条事件</text>
+  </g>
+  <g id="case-1">
+    <rect x="35" y="159" width="1010" height="104" rx="10" fill="#F3F7FA" stroke="none" stroke-width="1.5"/>
+    <text x="55" y="206" font-size="21" fill="#122D47" font-weight="700" text-anchor="start">逐事件</text>
+    <text x="55" y="238" font-size="18" fill="#057567" font-weight="550" text-anchor="start">5 次决策</text>
+    <path d="M217 211 L1019 211" fill="none" stroke="#475F75" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-end="url(#arr475F75)"/>
+    <rect x="234" y="189" width="68" height="44" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="268" y="218" font-size="18" fill="#1765AA" font-weight="700" text-anchor="middle">E1</text>
+    <circle cx="339" cy="211" r="15" fill="#057567"/>
+    <text x="339" y="217" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">D</text>
+    <rect x="390" y="189" width="68" height="44" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="424" y="218" font-size="18" fill="#1765AA" font-weight="700" text-anchor="middle">E2</text>
+    <circle cx="495" cy="211" r="15" fill="#057567"/>
+    <text x="495" y="217" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">D</text>
+    <rect x="546" y="189" width="68" height="44" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="580" y="218" font-size="18" fill="#1765AA" font-weight="700" text-anchor="middle">E3</text>
+    <circle cx="651" cy="211" r="15" fill="#057567"/>
+    <text x="651" y="217" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">D</text>
+    <rect x="702" y="189" width="68" height="44" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="736" y="218" font-size="18" fill="#1765AA" font-weight="700" text-anchor="middle">E4</text>
+    <circle cx="807" cy="211" r="15" fill="#057567"/>
+    <text x="807" y="217" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">D</text>
+    <rect x="858" y="189" width="68" height="44" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="892" y="218" font-size="18" fill="#1765AA" font-weight="700" text-anchor="middle">E5</text>
+    <circle cx="963" cy="211" r="15" fill="#057567"/>
+    <text x="963" y="217" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">D</text>
+  </g>
+  <g id="case-2">
+    <rect x="35" y="279" width="1010" height="104" rx="10" fill="#F3F7FA" stroke="none" stroke-width="1.5"/>
+    <text x="55" y="326" font-size="21" fill="#122D47" font-weight="700" text-anchor="start">每批至多三条</text>
+    <text x="55" y="358" font-size="18" fill="#057567" font-weight="550" text-anchor="start">2 次决策</text>
+    <path d="M217 331 L1019 331" fill="none" stroke="#475F75" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-end="url(#arr475F75)"/>
+    <rect x="234" y="309" width="68" height="44" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="268" y="338" font-size="18" fill="#1765AA" font-weight="700" text-anchor="middle">E1</text>
+    <rect x="390" y="309" width="68" height="44" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="424" y="338" font-size="18" fill="#1765AA" font-weight="700" text-anchor="middle">E2</text>
+    <rect x="546" y="309" width="68" height="44" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="580" y="338" font-size="18" fill="#1765AA" font-weight="700" text-anchor="middle">E3</text>
+    <circle cx="651" cy="331" r="15" fill="#057567"/>
+    <text x="651" y="337" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">D</text>
+    <rect x="702" y="309" width="68" height="44" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="736" y="338" font-size="18" fill="#1765AA" font-weight="700" text-anchor="middle">E4</text>
+    <rect x="858" y="309" width="68" height="44" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="892" y="338" font-size="18" fill="#1765AA" font-weight="700" text-anchor="middle">E5</text>
+    <circle cx="963" cy="331" r="15" fill="#057567"/>
+    <text x="963" y="337" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">D</text>
+  </g>
+  <g id="case-3">
+    <rect x="35" y="399" width="1010" height="104" rx="10" fill="#F3F7FA" stroke="none" stroke-width="1.5"/>
+    <text x="55" y="446" font-size="21" fill="#122D47" font-weight="700" text-anchor="start">逐轮</text>
+    <text x="55" y="478" font-size="18" fill="#057567" font-weight="550" text-anchor="start">1 次决策</text>
+    <path d="M217 451 L1019 451" fill="none" stroke="#475F75" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" marker-end="url(#arr475F75)"/>
+    <rect x="234" y="429" width="68" height="44" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="268" y="458" font-size="18" fill="#1765AA" font-weight="700" text-anchor="middle">E1</text>
+    <rect x="390" y="429" width="68" height="44" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="424" y="458" font-size="18" fill="#1765AA" font-weight="700" text-anchor="middle">E2</text>
+    <rect x="546" y="429" width="68" height="44" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="580" y="458" font-size="18" fill="#1765AA" font-weight="700" text-anchor="middle">E3</text>
+    <rect x="702" y="429" width="68" height="44" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="736" y="458" font-size="18" fill="#1765AA" font-weight="700" text-anchor="middle">E4</text>
+    <rect x="858" y="429" width="68" height="44" rx="11" fill="#E9F3FD" stroke="#1765AA" stroke-width="1.8"/>
+    <text x="892" y="458" font-size="18" fill="#1765AA" font-weight="700" text-anchor="middle">E5</text>
+    <circle cx="963" cy="451" r="15" fill="#057567"/>
+    <text x="963" y="457" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">D</text>
+  </g>
+  <path d="M34 529 L1046 529" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+  <text x="38" y="566" font-size="19" fill="#475F75" font-weight="500" text-anchor="start">空轮默认不决策。批次上限为三时，轮末直接处理 E4 和 E5，无须等第六条事件。</text>
+</svg>

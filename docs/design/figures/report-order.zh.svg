@@ -43,16 +43,16 @@
     <text x="53" y="378" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
     <path d="M907 372 L543 372" fill="none" stroke="#1765AA" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#arr1765AA)"/>
     <text x="725" y="361" font-size="19" fill="#1765AA" font-weight="600" text-anchor="middle">required_report_seq = 41</text>
-    <text x="197" y="379" font-size="19" fill="#A34B14" font-weight="600" text-anchor="start">延后请求，继续处理回报</text>
+    <text x="197" y="379" font-size="19" fill="#A34B14" font-weight="600" text-anchor="start">直接读取进程内回报队列</text>
     <circle cx="53" cy="446" r="15" fill="#057567"/>
     <text x="53" y="452" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
     <circle cx="540" cy="446" r="7" fill="#057567"/>
-    <text x="510" y="452" font-size="20" fill="#057567" font-weight="600" text-anchor="end">将成交 41 应用到 OMS</text>
+    <text x="510" y="452" font-size="20" fill="#057567" font-weight="600" text-anchor="end">用成交 41 更新交易状态</text>
     <circle cx="53" cy="514" r="15" fill="#057567"/>
     <text x="53" y="520" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
     <circle cx="540" cy="514" r="7" fill="#057567"/>
     <text x="567" y="521" font-size="20" fill="#057567" font-weight="600" text-anchor="start">以更新后的状态检查请求</text>
   </g>
   <path d="M34 559 L1046 559" fill="none" stroke="#D9E3EB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
-  <text x="38" y="594" font-size="19" fill="#A34B14" font-weight="500" text-anchor="start">请求依赖私有流事件 41。发布序号也统计本地回报，只用于检查队列连续性。</text>
+  <text x="38" y="594" font-size="19" fill="#A34B14" font-weight="500" text-anchor="start">回报 41 此时应已提交。无法消费到 41 时停止受影响的交易，禁止等待发布序号 67。</text>
 </svg>

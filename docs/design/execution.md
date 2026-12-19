@@ -2,7 +2,7 @@
 
 **简体中文** · [English](execution.en.md) ｜ [设计总览](../../README.md) · [共享内存](shared-memory.md) · [交易所约束](exchange-constraints.md)
 
-第一版的每个执行进程有两个热路径线程，各独占一个物理核。**只有 Execution 能修改核心交易状态，只有 Report RX 能向策略回报队列写入消息。** 策略可能在 Execution 更新订单状态之前就收到成交回报。依赖这笔成交的新请求必须等到 Execution 应用该回报后才能执行。
+第一版的每个执行进程有两个热路径线程，各独占一个物理核。**只有 Execution 能修改核心交易状态，只有 Report RX 能向策略回报队列写入消息。** 策略可能在 Execution 更新订单状态之前就收到成交回报。处理依赖这笔成交的请求时，Execution 必须先应用该回报。
 
 <a name="ex-01"></a>
 
@@ -34,7 +34,9 @@ Execution 处理策略请求、下单通道（Order Entry）响应和私有流�
 
 <a name="ex-03"></a>
 
-## 策略如何声明回报依赖
+## 策略 Framework 如何跟踪回报依赖
+
+策略每将一条私有流回报纳入自身状态，策略 Framework 就记录该回报的 `exchange_event_seq`。Framework 按执行实例、私有回报流和重启 Epoch 分别维护进度，不跨实例、流或 Epoch 比较序号。一次决策结束后，Framework 保留这项进度，发单时自动把相应的最新序号填入请求的 `required_report_seq`。
 
 | 序号 | 作用域与用途 |
 |---|---|
@@ -43,14 +45,18 @@ Execution 处理策略请求、下单通道（Order Entry）响应和私有流�
 | `last_applied_report_seq` | Execution 对相应私有回报流已连续应用的进度 |
 | `required_report_seq` | 策略请求所依赖的私有流事件序号，沿用该事件的实例、流与 Epoch |
 
-不同执行实例、流或 Epoch 的进度不能直接比较。即使在同一个执行实例中，也不能用 `publication_seq` 作为请求依赖。它包含本地回报，私有流可能永远达不到相应序号。
+同一条私有流可以包含多个策略的回报。假设事件 39 和 41 属于策略 A，事件 40 属于策略 B。A 看到的 `exchange_event_seq` 从 39 跳到 41，单凭这次跳号不能判定 A 丢了回报。A 用自己的 `publication_seq` 检查发布连续性。这个序号还计入本地回报，私有流可能永远达不到相应序号，因此禁止用它声明请求依赖。
+
+若 `last_applied_report_seq < required_report_seq`，Execution 在处理当前订单时直接按序消费 Exchange Report SPSC，无需额外的 Deferred Request Queue。每条回报涉及的 OMS、RMS、STP 等状态全部更新后，Execution 才推进连续应用进度。进度达到目标后，Execution 根据更新后的状态检查当前订单。独立的 Kill Switch 停单指令无须等待回报进度。
+
+Report RX 必须先向 Exchange Report SPSC 成功提交回报，再向策略回报队列发布。策略将回报纳入状态后，才能通过请求队列提交依赖它的订单。只要这三条队列的提交语义与内存序正确，Execution 读到请求时，所依赖的回报就一定已经提交。若 Execution 无法消费到目标序号，必须按[回报链路故障](#ex-04)进入 Fail-Closed 流程，禁止无限自旋等待。
 
 ![成交 41 以发布序号 67 到达策略。Execution 已应用到 40，需先应用成交 41，再检查依赖它的请求。](figures/report-order.zh.svg)
 
-1. 策略收到一笔成交，`exchange_event_seq = 41`，`publication_seq = 67`。
-2. 策略提交依赖这笔成交的请求，携带 `required_report_seq = 41`。
-3. Execution 只应用到 40，暂缓该请求，继续消费回报。
-4. Execution 连续应用到 41 后，才基于更新后的状态检查该请求。
+1. 策略 A 将一笔成交纳入策略状态。该成交的 `exchange_event_seq = 41`，`publication_seq = 67`。
+2. 下一次行情更新触发 A 发单，Framework 自动在请求中填入 `required_report_seq = 41`。
+3. Execution 已连续应用到 40，直接从 Exchange Report SPSC 读取成交 41。
+4. Execution 完成成交 41 涉及的状态更新，将 `last_applied_report_seq` 推进到 41，再检查这笔订单。
 
 <a name="ex-04"></a>
 
@@ -62,7 +68,9 @@ Kill Switch 支持不同的停止范围，通知通道独立于普通交易队�
 |---|---|
 | 策略 A 行情 Overrun，策略 B 共用账户与标的 | 默认跨 Venue 停止 A 并撤销 A 所属订单，不能误撤 B 的订单 |
 | 策略请求队列已满，Manager 已退出 | 请求显式失败，独立的停止通知仍能生效 |
+| 请求依赖 41，Execution 只应用到 40，核实提交位置后仍无法取得 41 | 不发送当前订单，立即停止受影响的交易。禁止无限自旋或将请求转入延后队列 |
+| 请求依赖 41，Execution 已连续应用到 42 | 直接检查当前订单，不重复应用 41，也不多取一条回报 |
 | A 的回报队列满，故障可隔离 | 不覆盖未读回报，停止 A，继续处理 B 和交易所事件 |
 | 私有流失联或内部回报传递失败，整个 Venue 的状态不确定 | 扩大停止范围至该 Venue，核对未知状态，不把发出撤单视为撤单成功 |
 
-**待定**事项包括序号的物理字段布局、依赖未满足时的请求调度、订单归属映射的交接方式，以及回报缺口和进程重启后的恢复协议。
+**待定**事项包括序号的物理字段布局、订单归属映射的交接方式，以及回报缺口和进程重启后的恢复协议。接口设计阶段再决定是否直接用 Exchange Report SPSC 的逻辑游标表示 `required_report_seq`。

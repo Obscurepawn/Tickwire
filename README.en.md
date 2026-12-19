@@ -1,12 +1,12 @@
 # Tickwire
 
-[简体中文](README.md) · **English** | [Design constraints](AGENTS.md)
+[简体中文](README.md) · **English** | [Design RFC](docs/design/rfc.en.md) · [Design constraints](AGENTS.md)
 
 Tickwire targets ultra-low-latency, high-frequency cryptocurrency trading on AWS. Market data processes own subscriptions. Each strategy builds its own features and order books. Each execution process owns the trading state that its accounts must coordinate in real time.
 
-**Design status · 2026-12-15**
+**Design status · 2026-12-20**
 
-The project is in the requirements phase (P0). These documents cover decisions through Q47 and describe how to test them. There is no trading implementation or measured latency yet. [Open questions](docs/design/open-questions.en.md) start at Q48 and include outstanding implementation choices.
+The project is in the requirements phase (P0). The [design RFC](docs/design/rfc.en.md) covers decisions through Q83 and their acceptance scenarios. Correctness and low latency share top priority. There is no trading implementation or measured latency yet. The next discussion covers [DPDK and AWS networking](docs/design/open-questions.en.md#network).
 
 ## From a market update to an order
 
@@ -15,9 +15,9 @@ The project is in the requirements phase (P0). These documents cover decisions t
 The diagram follows one trading path. A strategy can read several market data queues. Several strategies can share an execution process. The shared memory (SHM) manager handles registration and discovery. Established data paths and emergency stops work even when the manager is offline.
 
 1. A market data process checks exchange sequences and publishes complete logical events. Redundant connections for one stream race within that process. It builds no book.
-2. The strategy framework aligns an on-demand snapshot with incremental updates. It updates local features using a graph built at compile time. The order book is itself an optional feature.
-3. Each strategy sends orders through a dedicated queue. Execution applies any reports the request depends on before checking risk, rate limits and self-trade prevention. It owns the order lifecycle.
-4. Report RX first enqueues private events for Execution. It then publishes them to the owning strategy without waiting for order state to change. It also publishes local rejections and order entry responses. [Report dependencies](docs/design/execution.en.md) keep requests triggered by fills from using stale state.
+2. The strategy framework aligns snapshots with incremental updates and updates local features for each event. The order book is an optional feature. The strategy decides whether to submit orders at [decision boundaries](docs/design/strategy.en.md#loop-01).
+3. The framework attaches report dependencies to orders automatically. If Execution is behind, it consumes committed reports directly from the internal queue before checking the current request. Failure to reach the target stops affected trading.
+4. Report RX commits private events for Execution before publishing them to the owning strategy. It need not wait for the order state to change. It also publishes local rejections and order entry responses. [Report dependencies](docs/design/execution.en.md#ex-03) keep the next order from using stale risk or order state.
 
 ## Process boundaries
 
@@ -43,8 +43,10 @@ For example, two processes can handle DepthDiff and BBO for the same instrument.
 | Document | What it covers |
 | --- | --- |
 | [Market data and synchronization](docs/design/market-data.en.md) | Events, snapshot alignment, gaps, reordering and sequence resets |
-| [Strategy and FlexModel](docs/design/strategy.en.md) | Book ownership, compile-time pruning and feature readiness |
+| [Strategy and FlexModel](docs/design/strategy.en.md) | Book ownership, graph pruning, state updates and decisions |
+| [Timestamps and timers](docs/design/time.en.md) | Receive, event and decision times, and missed timer periods |
+| [Logging and deterministic replay](docs/design/logging-replay.en.md) | Reproducing trading instructions and testing the full path with Mock Exchange |
 | [Shared memory](docs/design/shared-memory.en.md) | Queue ownership, slow readers, full queues and recovery |
 | [Execution and reports](docs/design/execution.en.md) | Account placement, thread ownership and requests that depend on fills |
 | [Exchange rules](docs/design/exchange-constraints.en.md) | How exchange rules constrain Venue boundaries and protocol selection |
-| [Open questions and validation](docs/design/open-questions.en.md) | Q48–Q53 and decisions for later design phases |
+| [Open questions and validation](docs/design/open-questions.en.md) | Remaining network, capacity, interface and performance decisions |
